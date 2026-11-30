@@ -1,3 +1,4 @@
 node_modules/
 evals/*.tmp
 .DS_Store
+evals/live-results.json
