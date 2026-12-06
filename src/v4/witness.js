@@ -97,7 +97,34 @@ const ctxDesc = (ctx) =>
     ? "the passage's population"
     : `population "${ctx.replace(/^ctx_/, '').replace(/_/g, ' ')}"`;
 
-const valDesc = (v) => `${R.toString(v)} (exactly ${R.toString(v)})`;
+function exactTerminatingDecimal(v) {
+  let d = v.d;
+  let twos = 0;
+  let fives = 0;
+  while (d % 2n === 0n) { d /= 2n; twos++; }
+  while (d % 5n === 0n) { d /= 5n; fives++; }
+  if (d !== 1n) return null;
+  const k = Math.max(twos, fives);
+  if (k === 0) return { dec: v.n.toString(), pct: `${(v.n * 100n).toString()}%` };
+  const scaled = (v.n * (10n ** BigInt(k))) / v.d;
+  const s = scaled.toString().padStart(k + 1, '0');
+  const dec = `${s.slice(0, -k)}.${s.slice(-k)}`.replace(/\.?0+$/, '');
+  const pctK = Math.max(0, k - 2);
+  let pct;
+  if (pctK === 0) {
+    pct = `${((v.n * 100n) / v.d).toString()}%`;
+  } else {
+    const ps = ((v.n * (10n ** BigInt(pctK + 2))) / v.d).toString().padStart(pctK + 1, '0');
+    pct = `${`${ps.slice(0, -pctK)}.${ps.slice(-pctK)}`.replace(/\.?0+$/, '')}%`;
+  }
+  return { dec, pct };
+}
+
+const valDesc = (v) => {
+  const frac = R.toString(v);
+  const exact = exactTerminatingDecimal(v);
+  return exact ? `${frac} (exactly ${exact.dec}, i.e., ${exact.pct})` : `${frac} (exactly ${frac})`;
+};
 
 // Build the complete itemized checklist for one compiled program.
 export function buildV4Checks(prog, X, opts = {}) {
