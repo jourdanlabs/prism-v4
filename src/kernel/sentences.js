@@ -899,6 +899,8 @@ const POP_STOP = new Set([
   'for', 'to', 'and', 'or', 'any', 'all', 'some', 'no', 'other', 'another',
   'same', 'such', 'which', 'what', 'whatever', 'whichever', 'random',
   'randomly', 'selected', 'given', 'certain', 'whole', 'entire', 'single',
+  'beyond', 'within', 'outside', 'across', 'between', 'under', 'over',
+  'above', 'below', 'without',
 ]);
 
 // Canonical CtxId for the population labels a sentence carries — the same
