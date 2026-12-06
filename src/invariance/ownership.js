@@ -180,7 +180,7 @@ function ownerOfLiteral({ X, site, nameAlt, kind }) {
   // for <hypName>" left of the literal in the sentence.
   if (kind === 'LIK') {
     const condRe = new RegExp(
-      `\\b(?:when|under|given|among|for|if)\\s+(?:the\\s+\\w+\\s+(?:is|was|were)\\s+)?${N}\\b`,
+      `\\b(?:when|under|given|among|for|if|living\\s+with|diagnosed\\s+with)\\s+(?:the\\s+\\w+\\s+(?:is|was|were)\\s+)?${N}\\b`,
       'gi'
     );
     let last = null;

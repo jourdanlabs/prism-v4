@@ -288,6 +288,7 @@ export async function checkV4SemanticEntailment(program, X, opts = {}) {
   const allowCustomWitnessEndpoint = ownOpt(opts, 'allowCustomWitnessEndpoint', false);
   const timeoutMs = ownOpt(opts, 'timeoutMs', 120000);
   const numPredict = ownOpt(opts, 'numPredict', 1600);
+  const seed = ownOpt(opts, 'seed', 0);
   const prog = toProgram(program, X.length);
   const base = {
     witnessModel: model,
@@ -310,7 +311,7 @@ export async function checkV4SemanticEntailment(program, X, opts = {}) {
       timeoutMs,
       numPredict,
       think: false,
-      seed: 0,
+      seed,
       messages: [{ role: 'user', content: buildPrompt(claims, X) }],
     }));
   } catch (e) {
