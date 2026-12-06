@@ -312,7 +312,9 @@ export function compileV4(j, X) {
       (Array.isArray(j.priors) ? j.priors : []).map((p) => normCtxV4(p?.ctx))
     );
     if (queryCtxExplicit) baseSet.add(queryCtxExplicit);
-    return baseSet.size === 1 ? [...baseSet][0] : 'ctx0';
+    if (baseSet.size === 1) return [...baseSet][0];
+    const nonDefault = [...baseSet].filter((c) => c !== 'ctx0');
+    return nonDefault.length === 1 && baseSet.has('ctx0') ? nonDefault[0] : 'ctx0';
   })();
   const guardEchoCtx = (normCtx, hypId) => {
     if (!normCtx || normCtx === 'ctx0') return normCtx;
