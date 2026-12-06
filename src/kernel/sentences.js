@@ -1043,7 +1043,7 @@ function ctxLabelMentions(sentence, excludeLc) {
       out.push({ label: wl, s: m.index, e: m.index + m[0].length });
     }
   }
-  const popRe = new RegExp(`\\b([a-z][a-z']*)[\\s-](${POP_NOUNS})(?:s|'s|’s)?\\b`, 'g');
+  const popRe = new RegExp(`(?<![\\p{L}\\p{N}_])([\\p{Ll}][\\p{Ll}']*)[\\s-](${POP_NOUNS})(?:s|'s|’s)?(?![\\p{L}\\p{N}_])`, 'gu');
   // non-overlapping scan: "day-shift item" yields 'day shift' once — the tail
   // "shift item" is not itself a population label
   let lastEnd = -1;
